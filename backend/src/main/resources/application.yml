@@ -1,0 +1,31 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: library-management-system
+  datasource:
+    url: ${DATABASE_URL:jdbc:h2:file:./data/librarydb;DB_CLOSE_DELAY=-1;AUTO_SERVER=TRUE}
+    username: ${DATABASE_USERNAME:sa}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:AthenaeumLibrarySecretKeyForJwtSigning2026ChangeInProd!}
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000,*}
+  library:
+    default-loan-days: 14
+    daily-overdue-fine: 1.50
